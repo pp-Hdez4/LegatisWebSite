@@ -835,7 +835,8 @@
   flex-direction: column;
 }
  
-.home-hero {
+.home-hero{
+  /* layout que ya usas */
   flex: 0 0 auto;
   width: 100%;
   height: 80vh;
@@ -843,8 +844,17 @@
   position: relative;
   align-items: center;
   flex-direction: column;
-  background-size: cover;
-  background-image: url("https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&h=1200&q=80");
+
+  /* imagen + color de fondo en una sola shorthand */
+  background: #0C1421 center / contain no-repeat url("public/LegatisLogo.png") !important;
+}
+
+/* (opcional) en móvil un poco menos alto */
+@media (max-width: 640px){
+  .home-hero{
+    height: 60vh;
+    background: #0C1421 center / contain no-repeat url("public/LegatisLogo.png") !important;
+  }
 }
  
 .home-bg {
@@ -859,19 +869,25 @@
   background-color: var(--dl-color-gray-black);
 }
  
-.home-container11 {
-  top: auto;
-  left: auto;
-  right: 0px;
+.home-container11{
+  top: 0;            /* pegado arriba */
+  right: 0;
+  bottom: auto;      /* ya no centrado vertical */
+  left: 0;
   width: 100%;
-  bottom: 0px;
   height: 100%;
   display: flex;
   position: absolute;
   align-items: center;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;                 /* coloca el texto arriba */
+  padding-top: clamp(16px, 6vh, 72px);         /* respiro arriba, responsivo */
 }
+
+@media (max-width:640px){
+  .home-container11{ padding-top: clamp(16px, 10vh, 96px); }
+}
+
  
 .home-container12 {
   display: flex;
@@ -980,6 +996,18 @@
   padding-bottom: var(--dl-layout-space-tripleunit);
   justify-content: space-between;
 }
+
+.home-cards-container {
+  display: flex;
+  margin-top: var(--dl-layout-space-tripleunit);
+  align-items: flex-start;
+  padding-top: var(--dl-layout-space-tripleunit);
+  margin-bottom: var(--dl-layout-space-tripleunit);
+  flex-direction: row;
+  padding-bottom: var(--dl-layout-space-tripleunit);
+  justify-content: space-between;
+}
+
  
 .home-card1 {
   flex: 0 0 auto;
@@ -1003,7 +1031,7 @@
   border-radius: var(--dl-layout-radius-round);
   flex-direction: column;
   justify-content: center;
-  background-image: linear-gradient(180deg, #f87171, #dc2626);
+  background-image: linear-gradient(180deg, #27303f, #27303f);
 }
  
 .home-icon10 {
@@ -1050,7 +1078,7 @@
   border-radius: var(--dl-layout-radius-round);
   flex-direction: column;
   justify-content: center;
-  background-image: linear-gradient(180deg, #38bdf8, #0284c7);
+  background-image: linear-gradient(180deg, #27303f, #27303f);
 }
  
 .home-icon12 {
@@ -1097,7 +1125,7 @@
   border-radius: var(--dl-layout-radius-round);
   flex-direction: column;
   justify-content: center;
-  background-image: linear-gradient(180deg, #34d399, #059669);
+  background-image: linear-gradient(180deg, #27303f, #27303f);
 }
  
 .home-icon14 {
@@ -1197,7 +1225,7 @@
   display: flex;
   position: relative;
   box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -2px rgba(0,0,0,0.05);
-  align-items: flex-start;
+  align-items: center;
   margin-left: auto;
   margin-right: auto;
   border-radius: var(--dl-layout-radius-radius50);
@@ -1214,7 +1242,7 @@
   flex-direction: column;
   background-size: cover;
   justify-content: flex-end;
-  background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1000&q=80');
+  background-image: url('public/Inscribete.png');
   background-position: center;
   border-top-left-radius: var(--dl-layout-radius-radius50);
   border-top-right-radius: var(--dl-layout-radius-radius50);
@@ -1229,16 +1257,18 @@
   margin-bottom: -1px;
 }
  
-.home-container22 {
+.home-container22{
   display: flex;
-  padding: var(--dl-layout-space-doubleunit);
-  position: relative;
-  align-items: flex-start;
   flex-direction: column;
+  align-items: center;              /* centra horizontalmente */
+  text-align: center;               /* centra texto del h4 */
+  width: 100%;
 }
  
 .home-text33 {
   font-size: 1.25rem;
+  margin: 0 0 8px;
+  line-height: 1.2;
 }
  
 .home-text34 {
@@ -2272,3 +2302,460 @@
     text-align: left;
   }
 }
+
+/* =========================
+   CARDS 2x2 RESPONSIVOS
+   ========================= */
+.home-cards-container {
+  display: grid; /* override previous flex */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  justify-items: center;
+  align-items: stretch;
+  margin-top: var(--dl-layout-space-tripleunit);
+  padding-top: var(--dl-layout-space-tripleunit);
+  margin-bottom: var(--dl-layout-space-tripleunit);
+  padding-bottom: var(--dl-layout-space-tripleunit);
+}
+
+.home-card1,
+.home-card2,
+.home-card3,
+.home-card4 {
+  width: 100%;      /* override 30% / 90% widths */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 0;  /* grid handles spacing via gap */
+}
+
+/* Uniform icon wrapper size (optional) */
+.home-cards-container .home-container15,
+.home-cards-container .home-container16,
+.home-cards-container .home-container17,
+.home-cards-container .home-container18 {
+  width: 56px;
+  height: 56px;
+}
+
+@media (max-width: 991px) {
+  .home-cards-container {
+    grid-template-columns: 1fr; /* one per row on small screens */
+    gap: 24px;
+  }
+  .home-card1,
+  .home-card2,
+  .home-card3,
+  .home-card4 {
+    width: 100%;
+    margin-bottom: 0;
+  }
+}
+
+/* =========================
+   ICONOS UNIFORMES EN CARDS
+   - Círculo contenedor fijo y centrado
+   - SVG responsivo dentro del círculo
+   ========================= */
+.home-cards-container .home-container15,
+.home-cards-container .home-container16,
+.home-cards-container .home-container17,
+.home-cards-container .home-container18{
+  width: 56px;              /* tamaño fijo del círculo */
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;         /* por si algún trazo se sale del viewBox */
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -2px rgba(0,0,0,0.05);
+  background-image: linear-gradient(180deg, #27303f, #27303f);
+}
+
+/* El SVG ocupa ~70% del círculo y se centra siempre */
+.home-cards-container .home-container15 svg,
+.home-cards-container .home-container16 svg,
+.home-cards-container .home-container17 svg,
+.home-cards-container .home-container18 svg{
+  width: 70%;
+  height: 70%;
+  max-width: 70%;
+  max-height: 70%;
+  display: block;
+  preserveAspectRatio: xMidYMid meet;
+  /* color de relleno por defecto (puedes ajustarlo) */
+  fill: #ffffff;
+}
+
+
+/* === Services grid (Nuestros servicios profesionales) === */
+.services-grid{
+  display: grid !important;
+  grid-template-columns: 1fr !important; /* 1 columna = 1 li por fila */
+  gap: 0.6rem 1rem !important;
+  list-style: disc !important;
+  padding-left: 1.25rem !important; /* mantiene las viñetas visibles */
+  margin: 0.5rem 0 0 0 !important;
+}
+.services-grid > li{
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  padding: 0.6rem 0.8rem !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06) !important;
+  color: var(--dl-color-secondary-700) !important;
+  font-size: 0.95rem !important;
+  line-height: 1.35 !important;
+}
+.service-item{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  background:#ffffff;
+  border-radius: 20px;
+  padding:.75rem 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+
+.service-label{
+  color: var(--dl-color-secondary-700);
+  font-size: 1rem;
+  line-height:1.4;
+}
+
+/* Responsive */
+@media (max-width: 991px){
+  .services-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px){
+  .services-grid{ grid-template-columns: 1fr; }
+}
+
+
+/* === Compact services list overrides === */
+.services-grid{
+  gap: 0.5rem 0.75rem !important;
+  margin: 0.5rem 0 0 0 !important;
+}
+.service-item{
+  padding: 0.5rem 0.6rem !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06) !important;
+}
+.service-label{
+  font-size: 0.9rem !important;
+  line-height: 1.3 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* 4 columns on very wide screens to look tighter */
+@media (min-width: 1280px){
+  .services-grid{ grid-template-columns: repeat(4, minmax(0,1fr)) !important; }
+}
+
+/* Keep 2 columns on tablets and 1 on phones */
+@media (max-width: 991px){
+  .services-grid{ grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+}
+@media (max-width: 640px){
+  .services-grid{ grid-template-columns: 1fr !important; }
+}
+
+
+/* === Grouped services list (compact & responsive) === */
+.services-grid{
+  list-style: disc;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1rem;
+  padding-left: 1.25rem; /* keeps bullets visible */
+  margin: 0.5rem 0 0 0;
+}
+.services-grid > li{
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  color: var(--dl-color-secondary-700);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+@media (min-width: 1280px){
+  .services-grid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 991px){
+  .services-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px){
+  .services-grid{ grid-template-columns: 1fr; }
+}
+
+/* =====================================================
+   FINAL OVERRIDE — 1 <li> POR FILA EN TODAS LAS PANTALLAS
+   (coloca este bloque al FINAL del archivo o usa este
+   archivo ya generado para reemplazar el original)
+   ===================================================== */
+.services-grid{
+  display: grid !important;
+  grid-template-columns: 1fr !important;      /* SIEMPRE una columna */
+  gap: 0.6rem 1rem !important;
+  list-style: disc !important;
+  padding-left: 1.25rem !important;           /* viñetas visibles */
+  margin: 0.5rem 0 0 0 !important;
+}
+.services-grid > li{
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  padding: 0.6rem 0.8rem !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06) !important;
+  color: var(--dl-color-secondary-700) !important;
+  font-size: 0.95rem !important;
+  line-height: 1.35 !important;
+}
+
+/* Blindaje adicional: incluso si hay media queries previas,
+   reiteramos 1 columna a cualquier ancho */
+@media (min-width: 0px){
+  .services-grid{ grid-template-columns: 1fr !important; }
+}
+@media (max-width: 640px){
+  .services-grid{ grid-template-columns: 1fr !important; }
+}
+@media (max-width: 991px){
+  .services-grid{ grid-template-columns: 1fr !important; }
+}
+@media (min-width: 1280px){
+  .services-grid{ grid-template-columns: 1fr !important; }
+}
+
+
+
+/* === Footer Contact Heading & labels === */
+.footer-heading-contact{
+  color: var(--dl-color-secondary-400);
+  font-weight: 800;
+  text-align: center;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  margin-bottom: var(--dl-layout-space-unit);
+}
+
+.footer-container13{
+  gap: 0.75rem;
+}
+
+.footer-contact{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.footer-contact-value{
+  color: var(--dl-color-secondary-400);
+  font-weight: 600;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  word-break: break-word;
+  text-align: center;
+}
+
+@media (max-width: 767px){
+  .footer-heading-contact{ font-size: 2rem; }
+}
+
+
+
+
+/* Título encima y centrado, con poco margen inferior */
+.footer-heading-contact{
+  width: 100%;
+  text-align: center;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+/* El contenedor del bloque de contactos ya no necesita gran separación arriba */
+.footer-container13{
+  margin-top: 8px; /* antes era mayor */
+  display: block;  /* asegura flujo vertical: título arriba, tabla debajo */
+}
+
+/* Compactar espaciado entre icono y texto */
+.contact-cell{
+  text-align: center;
+  padding: 8px 6px;
+  vertical-align: top;
+}
+
+.icon-wrap{
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 2px;  /* icono más pegado al texto */
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3f5f7;
+}
+
+.icon-wrap svg{
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.icon-label{
+  margin-top: 0;
+  font-size: 0.90rem;
+  line-height: 1.2;
+  color: #3a4252;
+}
+
+/* Por si la tabla requiere centrado y control de ancho */
+.footer-contacts-table{
+  margin: 6px auto 0;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+/* Móvil: un icono por fila */
+@media (max-width: 640px){
+  .footer-contacts-table tr{ display:block; }
+  .footer-contacts-table td{
+    display:block;
+    width:100%;
+    padding:8px 0;
+  }
+}
+.service-card-container2 svg { width: 48px; height: 48px; display: inline-block; cursor: pointer; }
+.service-card-container2 svg a { cursor: pointer; }
+
+/* ===== Divisor visible antes de INTEGRANTES ===== */
+.section-divider{
+  width: min(1320px, 92%);
+  height: 2px;              /* grosor visible */
+  border: 0;                /* quitamos el borde por defecto del hr */
+  margin: 2rem auto;        /* separación arriba/abajo */
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0) 0%,
+    #e3e8ef 15%,
+    #c7cdd8 50%,
+    #e3e8ef 85%,
+    rgba(0,0,0,0) 100%
+  );
+  opacity: 1;               /* forzamos visibilidad */
+}
+
+
+
+/* ——— Fotos del equipo: forzar círculo y mismo tamaño ——— */
+.member-details-image,
+.member-details-image1,
+.member-details-image2 {
+  width: 160px;            /* antes: 100px */
+  height: 160px;           /* antes: 100px */
+  aspect-ratio: 1 / 1;
+  border-radius: 50% !important;
+  object-fit: cover;
+  display: block;
+  max-width: none;         /* evita que algún estilo global reduzca la imagen */
+}
+
+/* Contenedores: centrar y un poco más de aire */
+.member-details-container,
+.member-details-container1,
+.member-details-container2 {
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;            /* antes: 0.5rem */
+}
+
+
+
+/* === BOTON INSCRIBIRSE === */
+/* Centrado del contenedor del botón */
+.inscribete-cta{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 16px 0 24px;
+}
+
+/* Botón verde “Inscríbete” */
+.btn-inscribete{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 999px;              /* pastilla */
+  background: #22c55e;               /* verde */
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .06s ease, background-color .15s ease, box-shadow .15s ease;
+  box-shadow: 0 6px 14px rgba(34,197,94,0.35);
+}
+
+/* Hover/active/focus accesibles */
+.btn-inscribete:hover{ background: #16a34a; transform: translateY(-1px); }
+.btn-inscribete:active{ background: #15803d; transform: translateY(0); }
+.btn-inscribete:focus-visible{
+  outline: 3px solid rgba(34,197,94,0.55);
+  outline-offset: 2px;
+}
+
+
+
+
+
+/* Contenedor del botón: centrado y cerca del título */
+.inscribete-cta{
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;            /* sin espacio extra */
+}
+
+/* Botón verde (lo que ya tenías) */
+.btn-inscribete{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .06s ease, background-color .15s ease, box-shadow .15s ease;
+  box-shadow: 0 6px 14px rgba(34,197,94,0.35);
+}
+
+.btn-inscribete:hover{ background: #16a34a; transform: translateY(-1px); }
+.btn-inscribete:active{ background: #15803d; transform: translateY(0); }
+.btn-inscribete:focus-visible{
+  outline: 3px solid rgba(34,197,94,0.55);
+  outline-offset: 2px;
+}
+
+/* Opcional: en móviles, que no quede pegado al borde */
+@media (max-width: 640px){
+  .btn-inscribete{ padding: 12px 22px; }
+}
+
+
+.inscribete-cta{
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+}
+.btn-inscribete{ margin: 0 auto; }
